@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dispatch Desk — URL Shortener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">— DISPATCH DESK —</p>
+      <h1>Every long address,<br>tagged &amp; sent short.</h1>
+      <p class="tagline">Paste a destination below. It gets a short tag, and the manifest keeps a record of every parcel you've sent — including how many times it's been picked up.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card intake">
+      <h2>New parcel</h2>
+      <form id="shorten-form" novalidate>
+        <div class="field">
+          <label for="originalUrl">Destination address</label>
+          <input type="url" id="originalUrl" name="originalUrl" placeholder="https://example.com/a/very/long/path" required>
+        </div>
+        <div class="field">
+          <label for="customCode">Custom tag <span>(optional)</span></label>
+          <input type="text" id="customCode" name="customCode" placeholder="e.g. my-launch" maxlength="30">
+        </div>
+        <button type="submit" id="submit-btn">Dispatch <span aria-hidden="true">&rarr;</span></button>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="card result" id="result" hidden>
+      <div class="stamp-wrap" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="stamp-svg">
+          <circle cx="70" cy="70" r="62" class="stamp-ring-outer"></circle>
+          <circle cx="70" cy="70" r="50" class="stamp-ring-inner"></circle>
+          <path id="stamp-arc-path" d="M 70,70 m -50,0 a 50,50 0 1,1 100,0" fill="none"></path>
+          <text class="stamp-text-top">
+            <textPath href="#stamp-arc-path" startOffset="8%">DISPATCHED &middot; TAGGED &middot;</textPath>
+          </text>
+          <line x1="20" y1="55" x2="120" y2="60" class="cancel-line"></line>
+          <line x1="20" y1="80" x2="120" y2="85" class="cancel-line"></line>
+          <text x="70" y="112" text-anchor="middle" class="stamp-date" id="stamp-date"></text>
+        </svg>
+      </div>
+      <div class="result-details">
+        <p class="label">Short tag</p>
+        <p class="short-code" id="result-code">—</p>
+        <div class="result-actions">
+          <button id="copy-btn" type="button">Copy link</button>
+          <a id="visit-link" href="#" target="_blank" rel="noopener">Open destination &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card manifest">
+      <div class="manifest-header">
+        <h2>Manifest</h2>
+        <button id="refresh-btn" type="button" title="Refresh manifest">&#8635; Refresh</button>
+      </div>
+      <table id="manifest-table">
+        <thead>
+          <tr><th>Tag</th><th>Destination</th><th>Scans</th><th>Tagged on</th></tr>
+        </thead>
+        <tbody id="manifest-body">
+          <tr><td colspan="4" class="empty">Loading manifest&hellip;</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local dispatch desk &middot; served from this Express app</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
